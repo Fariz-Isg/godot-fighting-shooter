@@ -1,0 +1,118 @@
+[gd_scene load_steps=6 format=3 uid="uid://d3uipause0001"]
+
+[ext_resource type="Script" path="res://scenes/ui/pause_menu.gd" id="1_pause"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="2_settings"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Panel"]
+bg_color = Color(0.05, 0.06, 0.09, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.28, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Btn"]
+bg_color = Color(0.14, 0.07, 0.08, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.45, 0.1, 1)
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnCyan"]
+bg_color = Color(0.05, 0.16, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.08, 0.92, 1, 1)
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_pause")
+
+[node name="PauseRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="PauseRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 0.55)
+
+[node name="Center" type="CenterContainer" parent="PauseRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="PauseRoot/Center"]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Panel")
+
+[node name="Margin" type="MarginContainer" parent="PauseRoot/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="PauseRoot/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="PauseRoot/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.28, 0.16, 1)
+theme_override_font_sizes/font_size = 28
+text = "PAUSED // LIVE MATCH"
+horizontal_alignment = 1
+
+[node name="Sub" type="Label" parent="PauseRoot/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.72, 0.8, 1)
+theme_override_font_sizes/font_size = 11
+text = "MULTIPLAYER SYNC REMAINS ACTIVE"
+horizontal_alignment = 1
+
+[node name="ResumeBtn" type="Button" parent="PauseRoot/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBox_BtnCyan")
+text = "RESUME"
+
+[node name="SettingsBtn" type="Button" parent="PauseRoot/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBox_Btn")
+text = "SETTINGS"
+
+[node name="LobbyBtn" type="Button" parent="PauseRoot/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBox_Btn")
+text = "DISCONNECT / RETURN TO LOBBY"
+
+[node name="QuitBtn" type="Button" parent="PauseRoot/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBox_Btn")
+text = "QUIT GAME"
+
+[node name="SettingsMenu" parent="." instance=ExtResource("2_settings")]
+visible = false

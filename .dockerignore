@@ -1,0 +1,9 @@
+.git
+.godot
+addons/godot_mcp_toolkit
+.mcp.json
+build_web
+build_web.zip
+build_server
+*.log
+*.tmp

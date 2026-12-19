@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://d3gadover0001"]
+
+[ext_resource type="Script" path="res://scenes/gadgets/overcharge_pickup.gd" id="1_over"]
+
+[sub_resource type="CylinderShape3D" id="Shape_Over"]
+radius = 1.05
+height = 2.0
+
+[sub_resource type="CylinderMesh" id="Mesh_Base"]
+top_radius = 0.78
+bottom_radius = 0.92
+height = 0.16
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Base"]
+albedo_color = Color(0.14, 0.12, 0.08, 1)
+roughness = 0.55
+metallic = 0.65
+
+[sub_resource type="SphereMesh" id="Mesh_Orb"]
+radius = 0.38
+height = 0.76
+radial_segments = 8
+rings = 5
+
+[sub_resource type="StandardMaterial3D" id="Mat_OrbGlow"]
+shading_mode = 0
+albedo_color = Color(1, 0.9, 0.16, 1)
+
+[sub_resource type="TorusMesh" id="Mesh_OrbitRing"]
+inner_radius = 0.48
+outer_radius = 0.58
+rings = 10
+ring_segments = 5
+
+[sub_resource type="StandardMaterial3D" id="Mat_CyanGlow"]
+shading_mode = 0
+albedo_color = Color(0.08, 0.96, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Cooldown"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.82, 0.2, 0.32)
+
+[node name="OverchargePickup" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_over")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("Shape_Over")
+
+[node name="BasePad" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+mesh = SubResource("Mesh_Base")
+surface_material_override/0 = SubResource("Mat_Base")
+
+[node name="OrbPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+
+[node name="CoreSphere" type="MeshInstance3D" parent="OrbPivot"]
+mesh = SubResource("Mesh_Orb")
+surface_material_override/0 = SubResource("Mat_OrbGlow")
+
+[node name="OuterRing" type="MeshInstance3D" parent="OrbPivot"]
+mesh = SubResource("Mesh_OrbitRing")
+surface_material_override/0 = SubResource("Mat_CyanGlow")
+
+[node name="CooldownRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+visible = false
+mesh = SubResource("Mesh_OrbitRing")
+surface_material_override/0 = SubResource("Mat_Cooldown")

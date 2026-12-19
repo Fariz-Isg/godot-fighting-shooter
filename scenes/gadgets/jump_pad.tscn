@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://d3gadpad00001"]
+
+[ext_resource type="Script" path="res://scenes/gadgets/jump_pad.gd" id="1_pad"]
+
+[sub_resource type="BoxShape3D" id="Shape_Pad"]
+size = Vector3(2.8, 0.9, 2.8)
+
+[sub_resource type="CylinderMesh" id="Mesh_Pad"]
+top_radius = 1.25
+bottom_radius = 1.48
+height = 0.22
+radial_segments = 8
+
+[sub_resource type="CylinderMesh" id="Mesh_Frame"]
+top_radius = 1.54
+bottom_radius = 1.62
+height = 0.14
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Frame"]
+albedo_color = Color(0.1, 0.12, 0.16, 1)
+roughness = 0.5
+metallic = 0.65
+
+[sub_resource type="TorusMesh" id="Mesh_ChevronRing"]
+inner_radius = 0.85
+outer_radius = 1.05
+rings = 8
+ring_segments = 4
+
+[node name="JumpPad" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_pad")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+shape = SubResource("Shape_Pad")
+
+[node name="BaseFrame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("Mesh_Frame")
+surface_material_override/0 = SubResource("Mat_Frame")
+
+[node name="PadMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("Mesh_Pad")
+
+[node name="Chevrons" type="Node3D" parent="."]
+
+[node name="Ring1" type="MeshInstance3D" parent="Chevrons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("Mesh_ChevronRing")
+
+[node name="Ring2" type="MeshInstance3D" parent="Chevrons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+mesh = SubResource("Mesh_ChevronRing")
+
+[node name="Ring3" type="MeshInstance3D" parent="Chevrons"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+mesh = SubResource("Mesh_ChevronRing")

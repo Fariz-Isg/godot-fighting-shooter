@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://d3gadtele0001"]
+
+[ext_resource type="Script" path="res://scenes/gadgets/teleporter.gd" id="1_tele"]
+
+[sub_resource type="BoxShape3D" id="Shape_Portal"]
+size = Vector3(2.2, 2.8, 1.0)
+
+[sub_resource type="BoxMesh" id="Mesh_Pillar"]
+size = Vector3(0.32, 3.0, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_TopBar"]
+size = Vector3(2.7, 0.36, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ArchMetal"]
+albedo_color = Color(0.11, 0.12, 0.18, 1)
+roughness = 0.5
+metallic = 0.65
+
+[sub_resource type="BoxMesh" id="Mesh_ArchGlow"]
+size = Vector3(2.3, 0.14, 0.52)
+
+[sub_resource type="TorusMesh" id="Mesh_Core"]
+inner_radius = 0.68
+outer_radius = 0.98
+rings = 10
+ring_segments = 6
+
+[node name="Teleporter" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_tele")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+shape = SubResource("Shape_Portal")
+
+[node name="ArchLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 1.5, 0)
+mesh = SubResource("Mesh_Pillar")
+surface_material_override/0 = SubResource("Mat_ArchMetal")
+
+[node name="ArchRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 1.5, 0)
+mesh = SubResource("Mesh_Pillar")
+surface_material_override/0 = SubResource("Mat_ArchMetal")
+
+[node name="ArchTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.05, 0)
+mesh = SubResource("Mesh_TopBar")
+surface_material_override/0 = SubResource("Mat_ArchMetal")
+
+[node name="ArchGlow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.86, 0)
+mesh = SubResource("Mesh_ArchGlow")
+
+[node name="PortalCore" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 1.45, 0)
+mesh = SubResource("Mesh_Core")

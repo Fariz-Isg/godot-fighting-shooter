@@ -1,0 +1,333 @@
+[gd_scene load_steps=28 format=3 uid="uid://d3maprooftop1"]
+
+[ext_resource type="Script" path="res://scripts/arena.gd" id="1_arena"]
+[ext_resource type="PackedScene" path="res://scenes/gadgets/jump_pad.tscn" id="2_jumppad"]
+[ext_resource type="Script" path="res://scripts/kill_zone.gd" id="3_killzone"]
+[ext_resource type="Script" path="res://scripts/prop_collider.gd" id="4_propcol"]
+[ext_resource type="Texture2D" path="res://assets/textures/rooftop_concrete.png" id="5_tex_deck"]
+[ext_resource type="Texture2D" path="res://assets/textures/rooftop_wall.png" id="6_tex_wall"]
+[ext_resource type="Texture2D" path="res://assets/textures/wallrun_panel.png" id="7_tex_wallrun"]
+[ext_resource type="Texture2D" path="res://assets/textures/billboard_cyber_1.png" id="8_tex_bb1"]
+[ext_resource type="Texture2D" path="res://assets/textures/billboard_cyber_2.png" id="9_tex_bb2"]
+[ext_resource type="PackedScene" path="res://assets/models/platform-large.glb" id="10_platlarge"]
+[ext_resource type="PackedScene" path="res://assets/models/platform-medium.glb" id="11_platmed"]
+[ext_resource type="PackedScene" path="res://assets/models/wall-low.glb" id="12_walllow"]
+[ext_resource type="PackedScene" path="res://scenes/gadgets/heal_pickup.tscn" id="13_heal"]
+[ext_resource type="PackedScene" path="res://scenes/gadgets/overcharge_pickup.tscn" id="14_over"]
+[ext_resource type="PackedScene" path="res://scenes/gadgets/teleporter.tscn" id="15_tele"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_Rooftop"]
+sky_top_color = Color(0.05, 0.02, 0.14, 1)
+sky_horizon_color = Color(0.24, 0.08, 0.36, 1)
+ground_bottom_color = Color(0.02, 0.01, 0.06, 1)
+ground_horizon_color = Color(0.14, 0.06, 0.25, 1)
+sun_angle_max = 16.0
+
+[sub_resource type="Sky" id="Sky_Rooftop"]
+sky_material = SubResource("SkyMat_Rooftop")
+
+[sub_resource type="Environment" id="Env_Rooftop"]
+background_mode = 2
+sky = SubResource("Sky_Rooftop")
+ambient_light_source = 2
+ambient_light_color = Color(0.32, 0.26, 0.52, 1)
+ambient_light_energy = 1.1
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.85
+glow_strength = 1.05
+glow_bloom = 0.24
+fog_enabled = true
+fog_light_color = Color(0.12, 0.05, 0.22, 1)
+fog_density = 0.008
+
+[sub_resource type="StandardMaterial3D" id="Mat_Deck"]
+albedo_texture = ExtResource("5_tex_deck")
+roughness = 0.68
+metallic = 0.25
+uv1_scale = Vector3(0.32, 0.32, 0.32)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_CyberWall"]
+albedo_texture = ExtResource("6_tex_wall")
+roughness = 0.55
+metallic = 0.45
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_WallRun"]
+albedo_texture = ExtResource("7_tex_wallrun")
+roughness = 0.55
+metallic = 0.45
+uv1_scale = Vector3(0.22, 0.22, 0.22)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Billboard1"]
+shading_mode = 0
+albedo_texture = ExtResource("8_tex_bb1")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Billboard2"]
+shading_mode = 0
+albedo_texture = ExtResource("9_tex_bb2")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_NeonCyan"]
+shading_mode = 0
+albedo_color = Color(0.05, 0.95, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_NeonMagenta"]
+shading_mode = 0
+albedo_color = Color(1, 0.18, 0.78, 1)
+
+[sub_resource type="BoxShape3D" id="Shape_JumpPad"]
+size = Vector3(2.8, 0.8, 2.8)
+
+[sub_resource type="CylinderMesh" id="Mesh_JumpPad"]
+top_radius = 1.25
+bottom_radius = 1.45
+height = 0.22
+radial_segments = 8
+
+[sub_resource type="BoxShape3D" id="Shape_Abyss"]
+size = Vector3(120, 2, 120)
+
+[node name="MapRooftops" type="Node3D"]
+script = ExtResource("1_arena")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Rooftop")
+
+[node name="MoonLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766044, -0.454519, 0.454519, 0, 0.707107, 0.707107, -0.642788, -0.541675, 0.541675, 0, 28, 0)
+light_color = Color(0.74, 0.88, 1, 1)
+light_energy = 1.35
+shadow_enabled = true
+
+[node name="NeonCyanLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 8, 0)
+light_color = Color(0.05, 0.95, 1, 1)
+light_energy = 3.2
+omni_range = 26.0
+
+[node name="NeonMagentaLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 8, 0)
+light_color = Color(1, 0.2, 0.8, 1)
+light_energy = 3.2
+omni_range = 26.0
+
+[node name="Geometry" type="Node3D" parent="."]
+
+[node name="TowerSouth" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 15.5)
+use_collision = true
+size = Vector3(32, 20, 15)
+material = SubResource("Mat_Deck")
+
+[node name="TowerSouthTrim" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 8.05)
+size = Vector3(32, 0.16, 0.2)
+material = SubResource("Mat_NeonCyan")
+
+[node name="TowerNorth" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, -15.5)
+use_collision = true
+size = Vector3(32, 20, 15)
+material = SubResource("Mat_Deck")
+
+[node name="TowerNorthTrim" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, -8.05)
+size = Vector3(32, 0.16, 0.2)
+material = SubResource("Mat_NeonMagenta")
+
+[node name="PenthouseSouth" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 20)
+use_collision = true
+size = Vector3(14, 5, 6)
+material = SubResource("Mat_CyberWall")
+
+[node name="PenthouseNorth" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -20)
+use_collision = true
+size = Vector3(14, 5, 6)
+material = SubResource("Mat_CyberWall")
+
+[node name="UpperDeckSouth" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.2, 20.5)
+use_collision = true
+size = Vector3(8, 0.6, 4.5)
+material = SubResource("Mat_CyberWall")
+
+[node name="UpperDeckNorth" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.2, -20.5)
+use_collision = true
+size = Vector3(8, 0.6, 4.5)
+material = SubResource("Mat_CyberWall")
+
+[node name="SkyBridgeWest" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, -0.25, 0)
+use_collision = true
+size = Vector3(4.2, 0.5, 16.4)
+material = SubResource("Mat_CyberWall")
+
+[node name="SkyBridgeEast" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, -0.25, 0)
+use_collision = true
+size = Vector3(4.2, 0.5, 16.4)
+material = SubResource("Mat_CyberWall")
+
+[node name="CenterHighPlatform" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 0)
+use_collision = true
+size = Vector3(7.5, 0.6, 7.5)
+material = SubResource("Mat_CyberWall")
+
+[node name="CenterHighTrim" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.92, 0)
+size = Vector3(7.7, 0.12, 7.7)
+material = SubResource("Mat_NeonCyan")
+
+[node name="SlideRampSouth" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 0.891007, 0.45399, 0, -0.45399, 0.891007, 0, 1.8, 5.8)
+use_collision = true
+size = Vector3(3.8, 0.4, 8.2)
+material = SubResource("Mat_Deck")
+
+[node name="SlideRampNorth" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 0.891007, -0.45399, 0, 0.45399, 0.891007, 0, 1.8, -5.8)
+use_collision = true
+size = Vector3(3.8, 0.4, 8.2)
+material = SubResource("Mat_Deck")
+
+[node name="WallRunChasmW" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 3.8, 0)
+use_collision = true
+size = Vector3(0.9, 8.5, 16)
+material = SubResource("Mat_WallRun")
+
+[node name="WallRunChasmE" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 3.8, 0)
+use_collision = true
+size = Vector3(0.9, 8.5, 16)
+material = SubResource("Mat_WallRun")
+
+[node name="FloatingBillboardWest" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21, 9.5, 0)
+size = Vector3(0.5, 7.5, 15)
+material = SubResource("Mat_Billboard1")
+
+[node name="FloatingBillboardEast" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 9.5, 0)
+size = Vector3(0.5, 7.5, 15)
+material = SubResource("Mat_Billboard2")
+
+[node name="FloatingBillboardNorth" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, -27)
+size = Vector3(16, 7.5, 0.5)
+material = SubResource("Mat_Billboard1")
+
+[node name="FloatingBillboardSouth" type="CSGBox3D" parent="Geometry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 27)
+size = Vector3(16, 7.5, 0.5)
+material = SubResource("Mat_Billboard2")
+
+[node name="ModularProps" type="Node3D" parent="."]
+script = ExtResource("4_propcol")
+override_material = SubResource("Mat_CyberWall")
+
+[node name="HoverIslandW" parent="ModularProps" instance=ExtResource("10_platlarge")]
+transform = Transform3D(1.5, 0, 0, 0, 1.2, 0, 0, 0, 1.5, -16.5, 4.2, -13.5)
+
+[node name="HoverIslandE" parent="ModularProps" instance=ExtResource("10_platlarge")]
+transform = Transform3D(1.5, 0, 0, 0, 1.2, 0, 0, 0, 1.5, 16.5, 4.2, 13.5)
+
+[node name="SteppingPadNW" parent="ModularProps" instance=ExtResource("11_platmed")]
+transform = Transform3D(1.6, 0, 0, 0, 1.2, 0, 0, 0, 1.6, -9.5, 5.2, -16)
+
+[node name="SteppingPadSE" parent="ModularProps" instance=ExtResource("11_platmed")]
+transform = Transform3D(1.6, 0, 0, 0, 1.2, 0, 0, 0, 1.6, 9.5, 5.2, 16)
+
+[node name="RooftopCoverS" parent="ModularProps" instance=ExtResource("12_walllow")]
+transform = Transform3D(2.0, 0, 0, 0, 1.6, 0, 0, 0, 1.2, 6.2, 0, 12.5)
+
+[node name="RooftopCoverN" parent="ModularProps" instance=ExtResource("12_walllow")]
+transform = Transform3D(2.0, 0, 0, 0, 1.6, 0, 0, 0, 1.2, -6.2, 0, -12.5)
+
+[node name="AbyssKillZone" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -14, 0)
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("3_killzone")
+hazard_name = "CITY ABYSS"
+damage = 999
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AbyssKillZone"]
+shape = SubResource("Shape_Abyss")
+
+[node name="JumpPads" type="Node3D" parent="."]
+
+[node name="PadArcSouthToNorth" parent="JumpPads" instance=ExtResource("2_jumppad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0.02, 9.6)
+launch_velocity = Vector3(0, 16.5, -16.5)
+preserve_horizontal = false
+accent_color = Color(0.06, 0.96, 1, 1)
+
+[node name="PadArcNorthToSouth" parent="JumpPads" instance=ExtResource("2_jumppad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.02, -9.6)
+launch_velocity = Vector3(0, 16.5, 16.5)
+preserve_horizontal = false
+accent_color = Color(1, 0.2, 0.82, 1)
+
+[node name="PadSW" parent="JumpPads" instance=ExtResource("2_jumppad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.02, 14)
+launch_velocity = Vector3(0, 22, 0)
+accent_color = Color(0.06, 0.96, 1, 1)
+
+[node name="PadNE" parent="JumpPads" instance=ExtResource("2_jumppad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.02, -14)
+launch_velocity = Vector3(0, 22, 0)
+accent_color = Color(1, 0.2, 0.82, 1)
+
+[node name="Gadgets" type="Node3D" parent="."]
+
+[node name="PortalAlleyLower" parent="Gadgets" instance=ExtResource("15_tele")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 0, 16.2)
+target_portal = NodePath("../PortalSniperRoof")
+portal_color = Color(0.08, 0.95, 1, 0.85)
+
+[node name="PortalSniperRoof" parent="Gadgets" instance=ExtResource("15_tele")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 9.5, -21.2)
+target_portal = NodePath("../PortalAlleyLower")
+portal_color = Color(1, 0.22, 0.82, 0.85)
+
+[node name="HealBridgeWest" parent="Gadgets" instance=ExtResource("13_heal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0.02, 0)
+
+[node name="HealBridgeEast" parent="Gadgets" instance=ExtResource("13_heal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0.02, 0)
+
+[node name="OverchargeCenter" parent="Gadgets" instance=ExtResource("14_over")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.92, 0)
+
+[node name="OverchargeSouthDeck" parent="Gadgets" instance=ExtResource("14_over")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.52, 20.5)
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="Spawn1" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 13.5)
+
+[node name="Spawn2" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 1.3, -13.5)
+
+[node name="Spawn3" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8.5, 1.3, 0)
+
+[node name="Spawn4" type="Marker3D" parent="SpawnPoints"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -8.5, 1.3, 0)
+
+[node name="DummySpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -11.5)

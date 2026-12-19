@@ -1,0 +1,210 @@
+[gd_scene load_steps=8 format=3 uid="uid://d3main0000001"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_menu.tscn" id="2_settings"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="3_pause"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Panel"]
+bg_color = Color(0.05, 0.06, 0.09, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 0.26, 0.14, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Btn"]
+bg_color = Color(0.14, 0.07, 0.08, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.45, 0.1, 1)
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_SoloBtn"]
+bg_color = Color(0.05, 0.16, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.92, 1, 1)
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_SettingsBtn"]
+bg_color = Color(0.09, 0.1, 0.14, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.62, 0.72, 1)
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="MapContainer" type="Node3D" parent="."]
+
+[node name="Players" type="Node3D" parent="."]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://scenes/player.tscn")
+spawn_path = NodePath("../Players")
+
+[node name="LobbyCameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="LobbyCamera" type="Camera3D" parent="LobbyCameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.848048, 0.529919, 0, -0.529919, 0.848048, 0, 13.5, 24)
+current = true
+fov = 75.0
+
+[node name="LobbyUI" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="CenterContainer" type="CenterContainer" parent="LobbyUI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="LobbyUI/CenterContainer"]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Panel")
+
+[node name="Margin" type="MarginContainer" parent="LobbyUI/CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="LobbyUI/CenterContainer/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="TitleLabel" type="Label" parent="LobbyUI/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.28, 0.16, 1)
+theme_override_font_sizes/font_size = 34
+text = "ULTRABLADE // ARENA"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="LobbyUI/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "HYPER-KINETIC CYBER FIGHTING SHOOTER  •  3 ARENAS + GADGETS"
+horizontal_alignment = 1
+
+[node name="NameRow" type="HBoxContainer" parent="LobbyUI/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NameLbl" type="Label" parent="LobbyUI/CenterContainer/Panel/Margin/VBox/NameRow"]
+custom_minimum_size = Vector2(105, 0)
+layout_mode = 2
+text = "CALLSIGN:"
+
+[node name="NameInput" type="LineEdit" parent="LobbyUI/CenterContainer/Panel/Margin/VBox/NameRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "V1-STRIKER"
+placeholder_text = "Player Name"
+
+[node name="MapRow" type="HBoxContainer" parent="LobbyUI/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MapLbl" type="Label" parent="LobbyUI/CenterContainer/Panel/Margin/VBox/MapRow"]
+custom_minimum_size = Vector2(105, 0)
+layout_mode = 2
+text = "ARENA MAP:"
+
+[node name="MapSelector" type="OptionButton" parent="LobbyUI/CenterContainer/Panel/Margin/VBox/MapRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="JoinRow" type="HBoxContainer" parent="LobbyUI/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="UrlLbl" type="Label" parent="LobbyUI/CenterContainer/Panel/Margin/VBox/JoinRow"]
+custom_minimum_size = Vector2(105, 0)
+layout_mode = 2
+text = "SERVER URL:"
+
+[node name="UrlInput" type="LineEdit" parent="LobbyUI/CenterContainer/Panel/Margin/VBox/JoinRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "ws://127.0.0.1:8080"
+placeholder_text = "wss://your-app.onrender.com or ws://127.0.0.1:8080"
+
+[node name="ActionRow" type="HBoxContainer" parent="LobbyUI/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HostButton" type="Button" parent="LobbyUI/CenterContainer/Panel/Margin/VBox/ActionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBox_Btn")
+text = "HOST WS (8080)"
+
+[node name="JoinButton" type="Button" parent="LobbyUI/CenterContainer/Panel/Margin/VBox/ActionRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.92, 0.85, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBox_Btn")
+text = "JOIN GAME"
+
+[node name="SoloButton" type="Button" parent="LobbyUI/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBox_SoloBtn")
+text = "START SOLO PRACTICE (WITH TARGET DUMMY)"
+
+[node name="SettingsButton" type="Button" parent="LobbyUI/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.9, 0.96, 1)
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBox_SettingsBtn")
+text = "SETTINGS (CONTROLS / HUD / AUDIO / VIDEO)"
+
+[node name="StatusLabel" type="Label" parent="LobbyUI/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.72, 0.25, 1)
+theme_override_font_sizes/font_size = 13
+text = "READY  •  SELECT ARENA & DEPLOY"
+horizontal_alignment = 1
+
+[node name="ControlsHint" type="Label" parent="LobbyUI/CenterContainer/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.7, 0.78, 1)
+theme_override_font_sizes/font_size = 11
+text = "WASD Move  |  SPACE Jump/2xJump/WallJump  |  CTRL/C Slide  |  SHIFT Dash  |  ESC Pause
+LMB Shoot  |  RMB/F 3-Hit Melee  |  Q/E Parry/Block  |  V FPS/TPS  |  1/2/3 Weapons"
+horizontal_alignment = 1
+
+[node name="LobbySettingsMenu" parent="LobbyUI" instance=ExtResource("2_settings")]
+visible = false
+
+[node name="PauseMenu" parent="." instance=ExtResource("3_pause")]
+visible = false

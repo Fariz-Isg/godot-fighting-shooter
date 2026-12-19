@@ -1,0 +1,371 @@
+[gd_scene load_steps=10 format=3 uid="uid://d3hud00000001"]
+
+[ext_resource type="Script" path="res://scripts/hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_HudPanel"]
+bg_color = Color(0.05, 0.06, 0.09, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.28, 0.14, 0.9)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_OverPanel"]
+bg_color = Color(0.1, 0.08, 0.03, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.88, 0.14, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_OverFill"]
+bg_color = Color(1, 0.88, 0.16, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_HPBG"]
+bg_color = Color(0.12, 0.04, 0.05, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_HPFill"]
+bg_color = Color(1, 0.18, 0.14, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_DashBG"]
+bg_color = Color(0.04, 0.1, 0.14, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1, 0.65, 0.78, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_DashFill"]
+bg_color = Color(0.08, 0.95, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_TelPanel"]
+bg_color = Color(0.04, 0.05, 0.08, 0.78)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1, 0.88, 1, 0.75)
+
+[node name="HUD" type="CanvasLayer"]
+layer = 5
+script = ExtResource("1_hud")
+
+[node name="DamageFlash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 0.1, 0.08, 0)
+
+[node name="ParryFlash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.2, 0.96, 1, 0)
+
+[node name="CrosshairControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ParryBanner" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = 42.0
+offset_right = 120.0
+offset_bottom = 74.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.15, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+text = "+ PARRY +"
+horizontal_alignment = 1
+
+[node name="DeathBanner" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -32.0
+offset_right = 260.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.2, 0.14, 1)
+theme_override_font_sizes/font_size = 32
+text = "DESTROYED // RESPAWNING..."
+horizontal_alignment = 1
+
+[node name="TopBar" type="CenterContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 12.0
+offset_bottom = 78.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_HudPanel")
+
+[node name="Margin" type="MarginContainer" parent="TopBar/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="TopBar/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="ScoreLabel" type="Label" parent="TopBar/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.84, 1)
+theme_override_font_sizes/font_size = 16
+text = "ARENA SCORE: 0"
+horizontal_alignment = 1
+
+[node name="KillfeedLabel" type="Label" parent="TopBar/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.58, 0.14, 1)
+theme_override_font_sizes/font_size = 12
+text = ""
+horizontal_alignment = 1
+
+[node name="TopRightTelemetry" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -210.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 44.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_TelPanel")
+
+[node name="Margin" type="MarginContainer" parent="TopRightTelemetry"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="TelemetryLabel" type="Label" parent="TopRightTelemetry/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.95, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "FPS: 60  |  PING: 0ms"
+horizontal_alignment = 2
+
+[node name="BottomLeft" type="MarginContainer" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -170.0
+offset_right = 310.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="BottomLeft"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 8
+
+[node name="OverchargePanel" type="PanelContainer" parent="BottomLeft/VBox"]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_OverPanel")
+
+[node name="Margin" type="MarginContainer" parent="BottomLeft/VBox/OverchargePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="BottomLeft/VBox/OverchargePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="OverchargeLbl" type="Label" parent="BottomLeft/VBox/OverchargePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.2, 1)
+theme_override_font_sizes/font_size = 12
+text = "OVERCHARGE 1.25x  5.0s"
+
+[node name="OverchargeBar" type="ProgressBar" parent="BottomLeft/VBox/OverchargePanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBox_HPBG")
+theme_override_styles/fill = SubResource("StyleBox_OverFill")
+max_value = 5.0
+value = 5.0
+show_percentage = false
+
+[node name="HPPanel" type="PanelContainer" parent="BottomLeft/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_HudPanel")
+
+[node name="Margin" type="MarginContainer" parent="BottomLeft/VBox/HPPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="BottomLeft/VBox/HPPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HPRow" type="HBoxContainer" parent="BottomLeft/VBox/HPPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="HPLabel" type="Label" parent="BottomLeft/VBox/HPPanel/Margin/VBox/HPRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.34, 0.22, 1)
+theme_override_font_sizes/font_size = 14
+text = "INTEGRITY"
+
+[node name="HPValue" type="Label" parent="BottomLeft/VBox/HPPanel/Margin/VBox/HPRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.88, 1)
+theme_override_font_sizes/font_size = 15
+text = "100 / 100"
+
+[node name="HPBar" type="ProgressBar" parent="BottomLeft/VBox/HPPanel/Margin/VBox"]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBox_HPBG")
+theme_override_styles/fill = SubResource("StyleBox_HPFill")
+value = 100.0
+show_percentage = false
+
+[node name="DashRow" type="HBoxContainer" parent="BottomLeft/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Pip1" type="ProgressBar" parent="BottomLeft/VBox/DashRow"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("StyleBox_DashBG")
+theme_override_styles/fill = SubResource("StyleBox_DashFill")
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="Pip2" type="ProgressBar" parent="BottomLeft/VBox/DashRow"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("StyleBox_DashBG")
+theme_override_styles/fill = SubResource("StyleBox_DashFill")
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="Pip3" type="ProgressBar" parent="BottomLeft/VBox/DashRow"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/background = SubResource("StyleBox_DashBG")
+theme_override_styles/fill = SubResource("StyleBox_DashFill")
+max_value = 1.0
+value = 1.0
+show_percentage = false
+
+[node name="BottomRight" type="MarginContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -148.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="BottomRight"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WeaponPanel" type="PanelContainer" parent="BottomRight/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_HudPanel")
+
+[node name="Margin" type="MarginContainer" parent="BottomRight/VBox/WeaponPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="BottomRight/VBox/WeaponPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="W1" type="Label" parent="BottomRight/VBox/WeaponPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.56, 0.1, 1)
+theme_override_font_sizes/font_size = 18
+text = "[1] PISTOL"
+horizontal_alignment = 2
+
+[node name="W2" type="Label" parent="BottomRight/VBox/WeaponPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.54, 0.62, 1)
+theme_override_font_sizes/font_size = 14
+text = "[2] RIFLE"
+horizontal_alignment = 2
+
+[node name="W3" type="Label" parent="BottomRight/VBox/WeaponPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.48, 0.54, 0.62, 1)
+theme_override_font_sizes/font_size = 14
+text = "[3] SHOTGUN"
+horizontal_alignment = 2
+
+[node name="CamTag" type="PanelContainer" parent="BottomRight/VBox"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_HudPanel")
+
+[node name="Margin" type="MarginContainer" parent="BottomRight/VBox/CamTag"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="CamLabel" type="Label" parent="BottomRight/VBox/CamTag/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "[V] CAM: FPS"
+horizontal_alignment = 2

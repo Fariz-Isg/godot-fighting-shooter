@@ -1,0 +1,22 @@
+# Godot 4+ caches & imports
+.godot/
+.import/
+*.translation
+*.tmp
+
+# Local builds & exports
+build_web/
+build_web.zip
+build_server/
+
+# Dev-only MCP editor plugin & local config
+addons/godot_mcp_toolkit/
+.mcp.json
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~

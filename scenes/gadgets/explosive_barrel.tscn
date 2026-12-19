@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://d3gadbarr0001"]
+
+[ext_resource type="Script" path="res://scenes/gadgets/explosive_barrel.gd" id="1_barrel"]
+
+[sub_resource type="CylinderShape3D" id="Shape_Barrel"]
+radius = 0.48
+height = 1.38
+
+[sub_resource type="CylinderMesh" id="Mesh_BarrelBody"]
+top_radius = 0.44
+bottom_radius = 0.46
+height = 1.32
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_Barrel"]
+albedo_color = Color(0.68, 0.1, 0.08, 1)
+roughness = 0.55
+metallic = 0.45
+
+[sub_resource type="CylinderMesh" id="Mesh_Band"]
+top_radius = 0.47
+bottom_radius = 0.47
+height = 0.18
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_BandGlow"]
+shading_mode = 0
+albedo_color = Color(1, 0.62, 0.08, 1)
+
+[sub_resource type="TorusMesh" id="Mesh_Cooldown"]
+inner_radius = 0.42
+outer_radius = 0.54
+rings = 8
+ring_segments = 5
+
+[sub_resource type="StandardMaterial3D" id="Mat_Cooldown"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.22, 0.12, 0.32)
+
+[node name="ExplosiveBarrel" type="StaticBody3D"]
+collision_layer = 3
+collision_mask = 0
+script = ExtResource("1_barrel")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69, 0)
+shape = SubResource("Shape_Barrel")
+
+[node name="BarrelVisual" type="Node3D" parent="."]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="BarrelVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, 0)
+mesh = SubResource("Mesh_BarrelBody")
+surface_material_override/0 = SubResource("Mat_Barrel")
+
+[node name="GlowBandTop" type="MeshInstance3D" parent="BarrelVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("Mesh_Band")
+surface_material_override/0 = SubResource("Mat_BandGlow")
+
+[node name="GlowBandBot" type="MeshInstance3D" parent="BarrelVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("Mesh_Band")
+surface_material_override/0 = SubResource("Mat_BandGlow")
+
+[node name="CooldownRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+visible = false
+mesh = SubResource("Mesh_Cooldown")
+surface_material_override/0 = SubResource("Mat_Cooldown")

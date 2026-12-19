@@ -1,0 +1,440 @@
+[gd_scene load_steps=5 format=3 uid="uid://d3uisettings1"]
+
+[ext_resource type="Script" path="res://scenes/ui/settings_menu.gd" id="1_settings"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_Panel"]
+bg_color = Color(0.05, 0.06, 0.09, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.08, 0.92, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnRed"]
+bg_color = Color(0.18, 0.06, 0.07, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.28, 0.16, 1)
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_BtnCyan"]
+bg_color = Color(0.05, 0.16, 0.2, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.08, 0.92, 1, 1)
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="Dim" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.04, 0.65)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(680, 520)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_Panel")
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.08, 0.94, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "SYSTEM // SETTINGS"
+horizontal_alignment = 1
+
+[node name="Tabs" type="TabContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+current_tab = 0
+
+[node name="Controls" type="Control" parent="Center/Panel/Margin/VBox/Tabs"]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel/Margin/VBox/Tabs/Controls"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Controls/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SensRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Controls/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Controls/Margin/VBox/SensRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Mouse Sensitivity"
+
+[node name="SensSlider" type="HSlider" parent="Center/Panel/Margin/VBox/Tabs/Controls/Margin/VBox/SensRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.1
+max_value = 5.0
+step = 0.05
+value = 1.0
+
+[node name="SensVal" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Controls/Margin/VBox/SensRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "1.00"
+horizontal_alignment = 2
+
+[node name="InvertYCheck" type="CheckBox" parent="Center/Panel/Margin/VBox/Tabs/Controls/Margin/VBox"]
+layout_mode = 2
+text = "Invert Y-Axis"
+
+[node name="CamRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Controls/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Controls/Margin/VBox/CamRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Default Camera Mode"
+
+[node name="CamModeOpt" type="OptionButton" parent="Center/Panel/Margin/VBox/Tabs/Controls/Margin/VBox/CamRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="KeybindHeader" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Controls/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.55, 0.12, 1)
+text = "KEYBIND REMAPPER (Click a button, then press a key or mouse button; ESC cancels)"
+
+[node name="KeybindScroll" type="ScrollContainer" parent="Center/Panel/Margin/VBox/Tabs/Controls/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="KeybindList" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Controls/Margin/VBox/KeybindScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="Gameplay & HUD" type="Control" parent="Center/Panel/Margin/VBox/Tabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="FovRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox/FovRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Field of View (FOV)"
+
+[node name="FovSlider" type="HSlider" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox/FovRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 70.0
+max_value = 120.0
+value = 95.0
+
+[node name="FovVal" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox/FovRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "95°"
+horizontal_alignment = 2
+
+[node name="ShakeRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox/ShakeRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Screen Shake Intensity"
+
+[node name="ShakeSlider" type="HSlider" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox/ShakeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 5.0
+value = 100.0
+
+[node name="ShakeVal" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox/ShakeRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="HitstopCheck" type="CheckBox" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox"]
+layout_mode = 2
+button_pressed = true
+text = "Hitstop Micro-Freeze (Melee / Parry Impact)"
+
+[node name="CrosshairRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox/CrosshairRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Crosshair Style"
+
+[node name="StyleOpt" type="OptionButton" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox/CrosshairRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox/ColorRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Crosshair Color"
+
+[node name="ColorBtn" type="ColorPickerButton" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox/ColorRow"]
+custom_minimum_size = Vector2(120, 32)
+layout_mode = 2
+color = Color(1, 0.96, 0.9, 0.95)
+
+[node name="FpsPingCheck" type="CheckBox" parent="Center/Panel/Margin/VBox/Tabs/Gameplay & HUD/Margin/VBox"]
+layout_mode = 2
+text = "Show FPS / Ping Corner Overlay"
+
+[node name="Audio" type="Control" parent="Center/Panel/Margin/VBox/Tabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel/Margin/VBox/Tabs/Audio"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="MasterRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin/VBox/MasterRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Master Volume"
+
+[node name="MasterSlider" type="HSlider" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin/VBox/MasterRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 1.0
+
+[node name="MasterVal" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin/VBox/MasterRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="SfxRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin/VBox/SfxRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="SfxSlider" type="HSlider" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin/VBox/SfxRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.85
+
+[node name="SfxVal" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin/VBox/SfxRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "85%"
+horizontal_alignment = 2
+
+[node name="MusicRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin/VBox/MusicRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Music Volume"
+
+[node name="MusicSlider" type="HSlider" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin/VBox/MusicRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.65
+
+[node name="MusicVal" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Audio/Margin/VBox/MusicRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "65%"
+horizontal_alignment = 2
+
+[node name="Video" type="Control" parent="Center/Panel/Margin/VBox/Tabs"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel/Margin/VBox/Tabs/Video"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 18
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Video/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="WinModeRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Video/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Video/Margin/VBox/WinModeRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "Window Mode"
+
+[node name="WinModeOpt" type="OptionButton" parent="Center/Panel/Margin/VBox/Tabs/Video/Margin/VBox/WinModeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VsyncCheck" type="CheckBox" parent="Center/Panel/Margin/VBox/Tabs/Video/Margin/VBox"]
+layout_mode = 2
+button_pressed = true
+text = "VSync Enabled"
+
+[node name="ScaleRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox/Tabs/Video/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Video/Margin/VBox/ScaleRow"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+text = "3D Render Scale"
+
+[node name="ScaleSlider" type="HSlider" parent="Center/Panel/Margin/VBox/Tabs/Video/Margin/VBox/ScaleRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.5
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="ScaleVal" type="Label" parent="Center/Panel/Margin/VBox/Tabs/Video/Margin/VBox/ScaleRow"]
+custom_minimum_size = Vector2(56, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+
+[node name="GlowCheck" type="CheckBox" parent="Center/Panel/Margin/VBox/Tabs/Video/Margin/VBox"]
+layout_mode = 2
+button_pressed = true
+text = "Retro Glow / Bloom"
+
+[node name="Footer" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ResetButton" type="Button" parent="Center/Panel/Margin/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBox_BtnRed")
+text = "RESET TO DEFAULTS"
+
+[node name="BackButton" type="Button" parent="Center/Panel/Margin/VBox/Footer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBox_BtnCyan")
+text = "BACK / RESUME"

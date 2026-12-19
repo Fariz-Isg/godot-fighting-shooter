@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3 uid="uid://d3dummy000001"]
+
+[ext_resource type="Script" path="res://scripts/dummy.gd" id="1_dummy"]
+[ext_resource type="PackedScene" path="res://assets/models/character.glb" id="2_char"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_Dummy"]
+radius = 0.45
+height = 1.9
+
+[sub_resource type="BoxMesh" id="Mesh_DummyCore"]
+size = Vector3(0.45, 0.24, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_HPBarBG"]
+size = Vector3(1.1, 0.11, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_HPBarFill"]
+size = Vector3(1.04, 0.08, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="Mat_HPBG"]
+shading_mode = 0
+albedo_color = Color(0.08, 0.08, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_HPFill"]
+shading_mode = 0
+albedo_color = Color(1, 0.24, 0.16, 1)
+
+[node name="PracticeDummy" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 7
+script = ExtResource("1_dummy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("CapsuleShape3D_Dummy")
+
+[node name="VisualModel" parent="." instance=ExtResource("2_char")]
+transform = Transform3D(-1.65, 0, -1.44248e-07, 0, 1.65, 0, 1.44248e-07, 0, -1.65, 0, 0, 0)
+
+[node name="CoreMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, -0.52)
+mesh = SubResource("Mesh_DummyCore")
+
+[node name="HPBarPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0)
+
+[node name="HPBarBG" type="MeshInstance3D" parent="HPBarPivot"]
+mesh = SubResource("Mesh_HPBarBG")
+surface_material_override/0 = SubResource("Mat_HPBG")
+
+[node name="HPBarFill" type="MeshInstance3D" parent="HPBarPivot"]
+mesh = SubResource("Mesh_HPBarFill")
+surface_material_override/0 = SubResource("Mat_HPFill")
